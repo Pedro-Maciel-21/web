@@ -85,11 +85,6 @@ body {
     color: var(--laranja-energia);
 }
 
-.nav-menu a.active {
-    color: var(--verde-fresco);
-    border-bottom: 2px solid var(--verde-fresco);
-}
-
 .user-actions {
     display: flex;
     gap: 12px;
@@ -107,14 +102,6 @@ body {
     align-items: center;
     color: var(--verde-fresco);
     cursor: pointer;
-}
-
-.cart-badge {
-    background: var(--laranja-energia);
-    color: white;
-    border-radius: 50%;
-    padding: 2px 6px;
-    font-size: 0.7rem;
 }
 
 @keyframes fadeInUp {
@@ -250,18 +237,6 @@ h2 {
     height: 100%;
     object-fit: cover;
     transition: transform 0.5s ease;
-}
-
-figcaption {
-    background: rgba(0,0,0,0.7);
-    color: white;
-    padding: 5px 10px;
-    font-size: 0.8rem;
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    text-align: center;
 }
 
 .info-produto {
@@ -598,4 +573,124 @@ figcaption {
 button, .btn-hero, .btn-adicionar, .btn-icon {
     cursor: pointer;
     user-select: none;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 28px;
+    max-width: 500px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 2rem;
+    cursor: pointer;
+    color: #888;
+    transition: color 0.3s;
+}
+.modal-close:hover {
+    color: #333;
+}
+
+#carrinho-lista {
+    margin: 20px 0;
+}
+
+.item-carrinho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.item-carrinho .info {
+    flex: 1;
+}
+
+.item-carrinho .info h4 {
+    margin: 0 0 4px 0;
+}
+
+.item-carrinho .quantidade {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.item-carrinho .quantidade button {
+    background: var(--verde-claro);
+    border: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+.item-carrinho .quantidade button:hover {
+    background: var(--laranja-energia);
+    color: white;
+}
+
+.item-carrinho .remover {
+    background: #ff6b6b;
+    border: none;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: background 0.3s;
+}
+.item-carrinho .remover:hover {
+    background: #c0392b;
+}
+
+#carrinho-total {
+    font-size: 1.4rem;
+    font-weight: bold;
+    text-align: right;
+    margin: 15px 0;
+    color: var(--verde-fresco);
+}
+
+.btn-limpar {
+    background: #e74c3c;
+    border: none;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 40px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+    width: 100%;
+}
+.btn-limpar:hover {
+    background: #c0392b;
 }
